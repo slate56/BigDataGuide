@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>大数据学习指南 · BigDataGuide</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="description" content="大数据学习指南，从零开始学习大数据开发（本地文档预览站点）" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <style>
+    :root { --theme-color: #42b983; }
+    .markdown-section { max-width: 900px; }
+    .markdown-section img { border: 1px solid #eaecef; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div id="app">加载中 ...</div>
+  <script>
+    // The source Markdown embeds every diagram as an absolute GitHub "blob" URL
+    // (e.g. https://github.com/<owner>/<repo>/blob/<branch>/Pics/xxx.png). Those
+    // return an HTML page instead of the raw image, which is the well-known
+    // "GitHub 图片不显示" problem noted in the README. For a local preview we
+    // rewrite those URLs so images load from the checked-out ./Pics folder and
+    // internal doc links become in-app docsify routes.
+    function rewriteGitHubUrls(content) {
+      return content
+        .replace(
+          /https?:\/\/github\.com\/[^/\s"')>]+\/[^/\s"')>]+\/blob\/[^/\s"')>]+\/([^\s"')>]+)/g,
+          function (match, path) {
+            var decoded;
+            try { decoded = decodeURIComponent(path); } catch (e) { decoded = path; }
+            if (/\.(png|jpe?g|gif|svg|webp)$/i.test(decoded)) return '/' + path;
+            if (/\.md$/i.test(decoded)) return '#/' + path;
+            return match;
+          }
+        )
+        .replace(
+          /https?:\/\/raw\.githubusercontent\.com\/[^/\s"')>]+\/[^/\s"')>]+\/[^/\s"')>]+\/([^\s"')>]+)/g,
+          function (match, path) { return '/' + path; }
+        );
+    }
+
+    window.$docsify = {
+      name: '大数据学习指南',
+      repo: 'https://github.com/slate56/bigdataguide',
+      loadSidebar: false,
+      subMaxLevel: 3,
+      auto2top: true,
+      maxLevel: 4,
+      homepage: 'README.md',
+      search: {
+        placeholder: '搜索文档...',
+        noData: '没有找到结果',
+        depth: 4
+      },
+      plugins: [
+        function (hook) {
+          hook.beforeEach(function (content) {
+            return rewriteGitHubUrls(content);
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-scala.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+</body>
+</html>
